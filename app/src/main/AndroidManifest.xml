@@ -14,7 +14,7 @@
         <activity android:name=".SiteListActivity" android:exported="false" />
         <activity android:name=".SiteDetailActivity" android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,6 +23,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".MainActivity"
+            android:exported="false"/>
     </application>
+
+
 
 </manifest>
