@@ -1,7 +1,9 @@
 package com.example.discover_tunisia;
 
-// TEMPORAIRE: ki el Team Leader y7ot el classe Site el rasmiya, nfasskhou hadhi.
-public class Site {
+import java.io.Serializable;
+
+// TEMPORAIRE: ki Aram y7ot el catalogue/Site rasmi, nwafqouhom (nafs champs).
+public class Site implements Serializable {
     private final String nom;
     private final String description;
     private final String gouvernorat;
