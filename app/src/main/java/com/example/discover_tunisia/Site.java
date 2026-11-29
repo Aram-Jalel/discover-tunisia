@@ -1,13 +1,11 @@
 package com.example.discover_tunisia;
 
 import java.io.Serializable;
-
-// TEMPORAIRE: ki Aram y7ot el catalogue/Site rasmi, nwafqouhom (nafs champs).
 public class Site implements Serializable {
     private final String nom;
     private final String description;
     private final String gouvernorat;
-    private final String categorie; // culture, nature, plage, patrimoine
+    private final String categorie;
     private final double latitude;
     private final double longitude;
 

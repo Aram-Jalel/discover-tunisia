@@ -24,7 +24,6 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
         this.listener = listener;
     }
 
-    // N3awdhou el liste kamla (ba3d recherche wala filtre)
     public void setSites(List<Site> newSites) {
         this.sites = newSites;
         notifyDataSetChanged();
@@ -41,9 +40,19 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
     @Override
     public void onBindViewHolder(@NonNull SiteViewHolder holder, int position) {
         Site site = sites.get(position);
+        String cat = site.getCategorie();
+
         holder.textNom.setText(site.getNom());
         holder.textGouvernorat.setText(site.getGouvernorat());
-        holder.textCategorie.setText(site.getCategorie());
+
+        holder.textIcon.setText(CategorieStyle.emoji(cat));
+        holder.textIcon.getBackground().mutate().setTint(CategorieStyle.color(cat));
+
+        holder.textCategorie.setText(
+                CategorieStyle.emoji(cat) + " " + CategorieStyle.majuscule(cat));
+        holder.textCategorie.setTextColor(CategorieStyle.colorTexte(cat));
+        holder.textCategorie.getBackground().mutate().setTint(CategorieStyle.colorClaire(cat));
+
         holder.itemView.setOnClickListener(v -> listener.onSiteClick(site));
     }
 
@@ -53,12 +62,14 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
     }
 
     static class SiteViewHolder extends RecyclerView.ViewHolder {
+        final TextView textIcon;
         final TextView textNom;
         final TextView textGouvernorat;
         final TextView textCategorie;
 
         SiteViewHolder(@NonNull View itemView) {
             super(itemView);
+            textIcon = itemView.findViewById(R.id.textIcon);
             textNom = itemView.findViewById(R.id.textNom);
             textGouvernorat = itemView.findViewById(R.id.textGouvernorat);
             textCategorie = itemView.findViewById(R.id.textCategorie);

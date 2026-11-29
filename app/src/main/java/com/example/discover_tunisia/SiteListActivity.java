@@ -1,6 +1,7 @@
 package com.example.discover_tunisia;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -8,6 +9,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -22,11 +24,14 @@ import java.util.TreeSet;
 public class SiteListActivity extends AppCompatActivity {
 
     private final List<Site> allSites = new ArrayList<>();
+    private final List<TextView> chips = new ArrayList<>();
     private SiteAdapter adapter;
     private TextView textEmpty;
+    private TextView textCount;
     private EditText editSearch;
     private Spinner spinnerGouvernorat;
-    private Spinner spinnerCategorie;
+    private LinearLayout layoutChips;
+    private String selectedCategorie = SiteFilter.TOUS;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,9 +41,10 @@ public class SiteListActivity extends AppCompatActivity {
         loadDemoSites();
 
         textEmpty = findViewById(R.id.textEmpty);
+        textCount = findViewById(R.id.textCount);
         editSearch = findViewById(R.id.editSearch);
         spinnerGouvernorat = findViewById(R.id.spinnerGouvernorat);
-        spinnerCategorie = findViewById(R.id.spinnerCategorie);
+        layoutChips = findViewById(R.id.layoutChips);
         RecyclerView recycler = findViewById(R.id.recyclerSites);
 
         adapter = new SiteAdapter(site -> {
@@ -49,8 +55,8 @@ public class SiteListActivity extends AppCompatActivity {
         recycler.setLayoutManager(new LinearLayoutManager(this));
         recycler.setAdapter(adapter);
 
-        setupSpinner(spinnerGouvernorat, true);
-        setupSpinner(spinnerCategorie, false);
+        setupChips();
+        setupSpinnerGouvernorat();
 
         editSearch.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
@@ -63,11 +69,63 @@ public class SiteListActivity extends AppCompatActivity {
         applyFilters();
     }
 
-    // Spinner: "Tous" + valeurs distinctes du catalogue
-    private void setupSpinner(Spinner spinner, boolean gouvernorat) {
+    private void setupChips() {
+        TreeSet<String> categories = new TreeSet<>();
+        for (Site s : allSites) {
+            categories.add(s.getCategorie());
+        }
+        List<String> values = new ArrayList<>();
+        values.add(SiteFilter.TOUS);
+        values.addAll(categories);
+
+        float d = getResources().getDisplayMetrics().density;
+        for (String value : values) {
+            TextView chip = new TextView(this);
+            if (value.equals(SiteFilter.TOUS)) {
+                chip.setText(value);
+            } else {
+                chip.setText(CategorieStyle.emoji(value) + " "
+                        + CategorieStyle.majuscule(value));
+            }
+            chip.setTag(value);
+            chip.setTextSize(15);
+            chip.setPadding((int) (16 * d), (int) (10 * d), (int) (16 * d), (int) (10 * d));
+
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMarginEnd((int) (8 * d));
+            chip.setLayoutParams(lp);
+
+            chip.setOnClickListener(v -> {
+                selectedCategorie = (String) v.getTag();
+                updateChipStyles();
+                applyFilters();
+            });
+
+            layoutChips.addView(chip);
+            chips.add(chip);
+        }
+        updateChipStyles();
+    }
+
+
+    private void updateChipStyles() {
+        for (TextView chip : chips) {
+            if (chip.getTag().equals(selectedCategorie)) {
+                chip.setBackgroundResource(R.drawable.bg_chip_selected);
+                chip.setTextColor(Color.WHITE);
+            } else {
+                chip.setBackgroundResource(R.drawable.bg_chip);
+                chip.setTextColor(Color.parseColor("#1A2238"));
+            }
+        }
+    }
+
+    private void setupSpinnerGouvernorat() {
         TreeSet<String> values = new TreeSet<>();
         for (Site s : allSites) {
-            values.add(gouvernorat ? s.getGouvernorat() : s.getCategorie());
+            values.add(s.getGouvernorat());
         }
         List<String> options = new ArrayList<>();
         options.add(SiteFilter.TOUS);
@@ -76,8 +134,8 @@ public class SiteListActivity extends AppCompatActivity {
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, options);
         spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(spinnerAdapter);
-        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        spinnerGouvernorat.setAdapter(spinnerAdapter);
+        spinnerGouvernorat.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 applyFilters();
@@ -87,18 +145,16 @@ public class SiteListActivity extends AppCompatActivity {
         });
     }
 
-    // Recherche par nom + filtre gouvernorat + filtre categorie (combines)
     private void applyFilters() {
         String gouv = (String) spinnerGouvernorat.getSelectedItem();
-        String cat = (String) spinnerCategorie.getSelectedItem();
         List<Site> result = SiteFilter.filter(
-                allSites, editSearch.getText().toString(), gouv, cat);
+                allSites, editSearch.getText().toString(), gouv, selectedCategorie);
         adapter.setSites(result);
+        textCount.setText(result.size() + " sites");
         textEmpty.setVisibility(result.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    // Catalogue de demo TEMPORAIRE. A verifier: coordonnees + citer les sources
-    // (textes/images) fil README avant la remise.
+
     private void loadDemoSites() {
         allSites.add(new Site("Amphitheatre d'El Jem",
                 "Un des plus grands amphitheatres romains conserves.",
