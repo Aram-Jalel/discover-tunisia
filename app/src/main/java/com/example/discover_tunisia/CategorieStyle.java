@@ -1,50 +1,55 @@
 package com.example.discover_tunisia;
 
-import android.graphics.Color;
+import java.util.Locale;
 
 public class CategorieStyle {
 
+    public static String majuscule(String value) {
+        if (value == null || value.isEmpty()) {
+            return "";
+        }
+        return value.substring(0, 1).toUpperCase(Locale.ROOT) + value.substring(1);
+    }
+
     public static String emoji(String categorie) {
-        switch (categorie) {
-            case "patrimoine": return "\uD83C\uDFFA";
-            case "culture":    return "\uD83C\uDFAD";
-            case "plage":      return "\uD83C\uDFD6";
-            case "nature":     return "\uD83C\uDF3F";
-            default:           return "\uD83D\uDCCD"; }
-    }
-
-    public static int color(String categorie) {
-        switch (categorie) {
-            case "patrimoine": return Color.parseColor("#D9622B");
-            case "culture":    return Color.parseColor("#1E6FE8");
-            case "plage":      return Color.parseColor("#2AA6A6");
-            case "nature":     return Color.parseColor("#43A047");
-            default:           return Color.parseColor("#7A8194");
+        String cat = categorie == null ? "" : categorie.toLowerCase(Locale.ROOT);
+        switch (cat) {
+            case "culture":
+                return "🏛️";
+            case "nature":
+                return "🌿";
+            case "plage":
+                return "🏖️";
+            default:
+                return "🏺";
         }
     }
 
-    public static int colorClaire(String categorie) {
-        switch (categorie) {
-            case "patrimoine": return Color.parseColor("#F8E1D8");
-            case "culture":    return Color.parseColor("#DCE9FB");
-            case "plage":      return Color.parseColor("#D6EEEE");
-            case "nature":     return Color.parseColor("#DDF0DD");
-            default:           return Color.parseColor("#E8EAF0");
+    public static String bgHex(String categorie) {
+        String cat = categorie == null ? "" : categorie.toLowerCase(Locale.ROOT);
+        switch (cat) {
+            case "culture":
+                return "#DBEAFE";
+            case "nature":
+                return "#DCFCE7";
+            case "plage":
+                return "#CFFAFE";
+            default:
+                return "#FEF3C7";
         }
     }
 
-    public static int colorTexte(String categorie) {
-        switch (categorie) {
-            case "patrimoine": return Color.parseColor("#B4491F");
-            case "culture":    return Color.parseColor("#1E5FC4");
-            case "plage":      return Color.parseColor("#1F7F7F");
-            case "nature":     return Color.parseColor("#2E7D32");
-            default:           return Color.parseColor("#4A5063");
+    public static String textHex(String categorie) {
+        String cat = categorie == null ? "" : categorie.toLowerCase(Locale.ROOT);
+        switch (cat) {
+            case "culture":
+                return "#1D4ED8";
+            case "nature":
+                return "#15803D";
+            case "plage":
+                return "#0E7490";
+            default:
+                return "#B45309";
         }
-    }
-
-    public static String majuscule(String s) {
-        if (s == null || s.isEmpty()) return s;
-        return s.substring(0, 1).toUpperCase() + s.substring(1);
     }
 }

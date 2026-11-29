@@ -1,6 +1,7 @@
 package com.example.discover_tunisia;
 
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,7 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 
 public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder> {
@@ -50,15 +50,38 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
     @Override
     public void onBindViewHolder(@NonNull SiteViewHolder holder, int position) {
         Site site = sites.get(position);
-        holder.textNom.setText(site.getNom());
-        holder.textGouvernorat.setText(site.getGouvernorat());
-        holder.textCategorie.setText(site.getCategorie());
+        Typeface mediumFont = Typeface.create("sans-serif-medium", Typeface.NORMAL);
 
-        applyCategoryStyle(holder.textIcon, holder.textCategorie, site.getCategorie());
+        holder.textNom.setText(site.getNom());
+        holder.textNom.setTypeface(mediumFont, Typeface.BOLD);
+
+        holder.textGouvernorat.setText(site.getGouvernorat());
+        holder.textGouvernorat.setTypeface(mediumFont);
+
+        holder.textCategorie.setText(CategorieStyle.majuscule(site.getCategorie()));
+        holder.textCategorie.setTypeface(mediumFont, Typeface.BOLD);
+
+        GradientDrawable tagBg = new GradientDrawable();
+        tagBg.setCornerRadius(24f);
+        tagBg.setColor(Color.parseColor(CategorieStyle.bgHex(site.getCategorie())));
+        holder.textCategorie.setBackground(tagBg);
+        holder.textCategorie.setTextColor(Color.parseColor(CategorieStyle.textHex(site.getCategorie())));
+
+        int imgResId = SiteImages.drawableId(holder.textIcon.getContext(), site);
+        if (imgResId != 0) {
+            holder.textIcon.setText("");
+            holder.textIcon.setBackgroundResource(imgResId);
+        } else {
+            holder.textIcon.setText(CategorieStyle.emoji(site.getCategorie()));
+            GradientDrawable iconBg = new GradientDrawable();
+            iconBg.setShape(GradientDrawable.OVAL);
+            iconBg.setColor(Color.parseColor(CategorieStyle.bgHex(site.getCategorie())));
+            holder.textIcon.setBackground(iconBg);
+        }
 
         boolean isFav = favoriteNames.contains(site.getNom());
         holder.textFavori.setText(isFav ? "\u2665" : "\u2661");
-        holder.textFavori.setTextColor(Color.parseColor(isFav ? "#EF4444" : "#6B7280"));
+        holder.textFavori.setTextColor(Color.parseColor(isFav ? "#DC2626" : "#78716C"));
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
@@ -70,12 +93,12 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
             if (favoriteNames.contains(site.getNom())) {
                 favoriteNames.remove(site.getNom());
                 holder.textFavori.setText("\u2661");
-                holder.textFavori.setTextColor(Color.parseColor("#6B7280"));
+                holder.textFavori.setTextColor(Color.parseColor("#78716C"));
                 Toast.makeText(v.getContext(), "Retiré des favoris", Toast.LENGTH_SHORT).show();
             } else {
                 favoriteNames.add(site.getNom());
                 holder.textFavori.setText("\u2665");
-                holder.textFavori.setTextColor(Color.parseColor("#EF4444"));
+                holder.textFavori.setTextColor(Color.parseColor("#DC2626"));
                 Toast.makeText(v.getContext(), "Ajouté aux favoris", Toast.LENGTH_SHORT).show();
             }
         });
@@ -84,49 +107,6 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
     @Override
     public int getItemCount() {
         return sites.size();
-    }
-
-    private void applyCategoryStyle(TextView iconView, TextView badgeView, String categorie) {
-        String cat = categorie == null ? "" : categorie.toLowerCase(Locale.ROOT);
-        String emoji;
-        String bgHex;
-        String textHex;
-
-        switch (cat) {
-            case "culture":
-                emoji = "🏛️";
-                bgHex = "#DBEAFE";
-                textHex = "#1D4ED8";
-                break;
-            case "nature":
-                emoji = "🌿";
-                bgHex = "#DCFCE7";
-                textHex = "#15803D";
-                break;
-            case "plage":
-                emoji = "🏖️";
-                bgHex = "#CFFAFE";
-                textHex = "#0E7490";
-                break;
-            default:
-                emoji = "🏺";
-                bgHex = "#FEF3C7";
-                textHex = "#B45309";
-                break;
-        }
-
-        iconView.setText(emoji);
-
-        GradientDrawable iconBg = new GradientDrawable();
-        iconBg.setShape(GradientDrawable.OVAL);
-        iconBg.setColor(Color.parseColor(bgHex));
-        iconView.setBackground(iconBg);
-
-        GradientDrawable tagBg = new GradientDrawable();
-        tagBg.setCornerRadius(24f);
-        tagBg.setColor(Color.parseColor(bgHex));
-        badgeView.setBackground(tagBg);
-        badgeView.setTextColor(Color.parseColor(textHex));
     }
 
     static class SiteViewHolder extends RecyclerView.ViewHolder {

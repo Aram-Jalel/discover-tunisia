@@ -2,15 +2,17 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFBFE"
+    android:background="#FBF6EE"
     android:orientation="vertical"
     android:padding="16dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
         android:text="Explore Tunisia"
-        android:textColor="#1A2238"
+        android:textAlignment="center"
+        android:textColor="#1C1917"
         android:textSize="30sp"
         android:textStyle="bold" />
 
@@ -20,12 +22,14 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
         android:background="@drawable/bg_search"
+        android:backgroundTint="#FFFDF9"
+        android:fontFamily="sans-serif-medium"
         android:hint="Rechercher un lieu"
         android:inputType="text"
         android:maxLines="1"
         android:padding="14dp"
-        android:textColor="#1A2238"
-        android:textColorHint="#8A90A2" />
+        android:textColor="#1C1917"
+        android:textColorHint="#78716C" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
@@ -52,7 +56,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textColor="#6B7280"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#57534E"
             android:textSize="16sp" />
 
         <Spinner
@@ -77,8 +82,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:fontFamily="sans-serif-medium"
             android:text="Aucun resultat"
-            android:textColor="#6B7280"
+            android:textColor="#78716C"
             android:textSize="16sp"
             android:visibility="gone" />
     </FrameLayout>

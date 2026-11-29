@@ -4,6 +4,9 @@ import android.os.Bundle;
 import android.view.Menu;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -14,6 +17,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         BottomNavigationView bnv = findViewById(R.id.bnv);
         Menu menu = bnv.getMenu();
@@ -25,10 +33,9 @@ public class MainActivity extends AppCompatActivity {
                 showFragment(new SiteListFragment()); // Membre 2
                 return true;
             }
-            // TODO: les autres tabs (Home: Aram, Favorite/Map: Membre 4, Itinerary: Membre 3)
+
             return false;
         });
-
         bnv.setSelectedItemId(searchTabId);
     }
 

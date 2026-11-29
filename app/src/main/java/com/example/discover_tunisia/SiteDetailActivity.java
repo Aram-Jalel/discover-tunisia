@@ -1,6 +1,8 @@
 package com.example.discover_tunisia;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -37,13 +39,25 @@ public class SiteDetailActivity extends AppCompatActivity {
         if (site == null) {
             site = new Site("Amphitheatre d'El Jem",
                     "Un des plus grands amphitheatres romains conserves.",
-                    "Mahdia", "patrimoine", 35.2964, 10.7068);
+                    "Mahdia", "patrimoine", 35.2964, 10.7068, "el_jem");
         }
 
         final Site currentSite = site;
 
-        ivDetailImage.setImageResource(android.R.drawable.ic_menu_gallery);
-        tvDetailCategory.setText(currentSite.getCategorie());
+        int imgResId = SiteImages.drawableId(this, currentSite);
+        if (imgResId != 0) {
+            ivDetailImage.setImageResource(imgResId);
+        } else {
+            ivDetailImage.setImageResource(android.R.drawable.ic_menu_gallery);
+        }
+
+        tvDetailCategory.setText(CategorieStyle.majuscule(currentSite.getCategorie()));
+        GradientDrawable catBg = new GradientDrawable();
+        catBg.setCornerRadius(28f);
+        catBg.setColor(Color.parseColor(CategorieStyle.bgHex(currentSite.getCategorie())));
+        tvDetailCategory.setBackground(catBg);
+        tvDetailCategory.setTextColor(Color.parseColor(CategorieStyle.textHex(currentSite.getCategorie())));
+
         tvDetailName.setText(currentSite.getNom());
         tvDetailGovernorate.setText(currentSite.getGouvernorat());
         tvDetailCoords.setText(currentSite.getLatitude() + ", " + currentSite.getLongitude());

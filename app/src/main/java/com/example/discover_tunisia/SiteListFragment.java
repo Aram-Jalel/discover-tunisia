@@ -2,6 +2,8 @@ package com.example.discover_tunisia;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -100,6 +102,7 @@ public class SiteListFragment extends Fragment {
             }
             chip.setTag(value);
             chip.setTextSize(15);
+            chip.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
             chip.setPadding((int) (16 * d), (int) (10 * d), (int) (16 * d), (int) (10 * d));
 
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -121,13 +124,21 @@ public class SiteListFragment extends Fragment {
     }
 
     private void updateChipStyles() {
+        float d = getResources().getDisplayMetrics().density;
         for (TextView chip : chips) {
-            if (chip.getTag().equals(selectedCategorie)) {
-                chip.setBackgroundResource(R.drawable.bg_chip_selected);
+            boolean isSelected = chip.getTag().equals(selectedCategorie);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(22 * d);
+
+            if (isSelected) {
+                bg.setColor(Color.parseColor("#1E40AF"));
+                chip.setBackground(bg);
                 chip.setTextColor(Color.WHITE);
             } else {
-                chip.setBackgroundResource(R.drawable.bg_chip);
-                chip.setTextColor(Color.parseColor("#1A2238"));
+                bg.setColor(Color.parseColor("#FFFDF9"));
+                bg.setStroke((int) (1.5f * d), Color.parseColor("#E8DEC8"));
+                chip.setBackground(bg);
+                chip.setTextColor(Color.parseColor("#1C1917"));
             }
         }
     }
@@ -142,8 +153,8 @@ public class SiteListFragment extends Fragment {
         options.addAll(values);
 
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
-                requireContext(), android.R.layout.simple_spinner_item, options);
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                requireContext(), R.layout.spinner_item, options);
+        spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         spinnerGouvernorat.setAdapter(spinnerAdapter);
         spinnerGouvernorat.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -154,6 +165,7 @@ public class SiteListFragment extends Fragment {
             public void onNothingSelected(AdapterView<?> parent) { }
         });
     }
+
     private void applyFilters() {
         String gouv = (String) spinnerGouvernorat.getSelectedItem();
         List<Site> result = SiteFilter.filter(
@@ -162,48 +174,50 @@ public class SiteListFragment extends Fragment {
         textCount.setText(result.size() + " sites");
         textEmpty.setVisibility(result.isEmpty() ? View.VISIBLE : View.GONE);
     }
+
     private void loadDemoSites() {
+        allSites.clear();
         allSites.add(new Site("Amphitheatre d'El Jem",
                 "Un des plus grands amphitheatres romains conserves.",
-                "Mahdia", "patrimoine", 35.2964, 10.7068));
+                "Mahdia", "patrimoine", 35.2964, 10.7068, "el_jem"));
         allSites.add(new Site("Medina de Tunis",
                 "Vieille ville classee a l'UNESCO.",
-                "Tunis", "culture", 36.7986, 10.1706));
+                "Tunis", "culture", 36.7986, 10.1706, "medina_tunis"));
         allSites.add(new Site("Plage de Hammamet",
                 "Plage de sable fin sur le golfe de Hammamet.",
-                "Nabeul", "plage", 36.4000, 10.6167));
+                "Nabeul", "plage", 36.4000, 10.6167, "hammamet"));
         allSites.add(new Site("Parc national de l'Ichkeul",
                 "Lac et zone humide classes.",
-                "Bizerte", "nature", 37.1500, 9.6700));
+                "Bizerte", "nature", 37.1500, 9.6700, "ichkeul"));
         allSites.add(new Site("Site de Carthage",
                 "Vestiges de la cite antique de Carthage.",
-                "Tunis", "patrimoine", 36.8528, 10.3233));
+                "Tunis", "patrimoine", 36.8528, 10.3233, "carthage"));
         allSites.add(new Site("Sidi Bou Said",
                 "Village blanc et bleu face a la mer.",
-                "Tunis", "culture", 36.8700, 10.3414));
+                "Tunis", "culture", 36.8700, 10.3414, "sidi_bou_said"));
         allSites.add(new Site("Dougga",
                 "Ville romaine anciennement Thugga, classee UNESCO.",
-                "Beja", "patrimoine", 36.4233, 9.2203));
+                "Beja", "patrimoine", 36.4233, 9.2203, "dougga"));
         allSites.add(new Site("Grande Mosquee de Kairouan",
                 "Un des plus anciens lieux de culte musulman du Maghreb.",
-                "Kairouan", "culture", 35.6821, 10.0998));
+                "Kairouan", "culture", 35.6821, 10.0998, "kairouan"));
         allSites.add(new Site("Medina de Sousse",
                 "Medina fortifiee au bord de la mer.",
-                "Sousse", "patrimoine", 35.8256, 10.6369));
+                "Sousse", "patrimoine", 35.8256, 10.6369, "sousse"));
         allSites.add(new Site("Oasis de Chebika",
                 "Oasis de montagne avec cascades pres de Tozeur.",
-                "Tozeur", "nature", 34.3167, 7.9500));
+                "Tozeur", "nature", 34.3167, 7.9500, "chebika"));
         allSites.add(new Site("Plage de Sidi Mahrez",
                 "Longue plage de sable de l'ile de Djerba.",
-                "Medenine", "plage", 33.8089, 11.0036));
+                "Medenine", "plage", 33.8089, 11.0036, "sidi_mahrez"));
         allSites.add(new Site("Tabarka",
                 "Station balneaire et site de plongee.",
-                "Jendouba", "plage", 36.9544, 8.7580));
+                "Jendouba", "plage", 36.9544, 8.7580, "tabarka"));
         allSites.add(new Site("Matmata",
                 "Villages troglodytes berberes.",
-                "Gabes", "culture", 33.5447, 9.9675));
+                "Gabes", "culture", 33.5447, 9.9675, "matmata"));
         allSites.add(new Site("Bulla Regia",
                 "Site romain connu pour ses maisons souterraines.",
-                "Jendouba", "patrimoine", 36.5578, 8.7550));
+                "Jendouba", "patrimoine", 36.5578, 8.7550, "bulla_regia"));
     }
 }

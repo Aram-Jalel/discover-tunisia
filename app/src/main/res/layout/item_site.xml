@@ -4,6 +4,7 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
     android:background="@drawable/bg_card"
+    android:backgroundTint="#FFFDF9"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="12dp">
@@ -13,6 +14,7 @@
         android:layout_width="72dp"
         android:layout_height="72dp"
         android:background="@drawable/bg_icon"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center"
         android:textSize="32sp" />
 
@@ -27,7 +29,8 @@
             android:id="@+id/textNom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#1A2238"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#1C1917"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -35,7 +38,8 @@
             android:id="@+id/textGouvernorat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#6B7280"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#57534E"
             android:textSize="15sp" />
 
         <TextView
@@ -44,6 +48,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:background="@drawable/bg_tag"
+            android:fontFamily="sans-serif-light"
             android:paddingStart="10dp"
             android:paddingTop="3dp"
             android:paddingEnd="10dp"
@@ -56,8 +61,9 @@
         android:id="@+id/textFavori"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
         android:padding="8dp"
         android:text="&#x2661;"
-        android:textColor="#6B7280"
+        android:textColor="#78716C"
         android:textSize="24sp" />
 </LinearLayout>
