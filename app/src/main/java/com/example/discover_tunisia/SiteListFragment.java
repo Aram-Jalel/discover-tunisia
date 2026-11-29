@@ -5,7 +5,9 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -13,7 +15,9 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
 
-public class SiteListActivity extends AppCompatActivity {
+public class SiteListFragment extends Fragment {
 
     private final List<Site> allSites = new ArrayList<>();
     private final List<TextView> chips = new ArrayList<>();
@@ -33,26 +37,33 @@ public class SiteListActivity extends AppCompatActivity {
     private LinearLayout layoutChips;
     private String selectedCategorie = SiteFilter.TOUS;
 
+    @Nullable
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_site_list);
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.activity_site_list, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
         loadDemoSites();
 
-        textEmpty = findViewById(R.id.textEmpty);
-        textCount = findViewById(R.id.textCount);
-        editSearch = findViewById(R.id.editSearch);
-        spinnerGouvernorat = findViewById(R.id.spinnerGouvernorat);
-        layoutChips = findViewById(R.id.layoutChips);
-        RecyclerView recycler = findViewById(R.id.recyclerSites);
+        textEmpty = view.findViewById(R.id.textEmpty);
+        textCount = view.findViewById(R.id.textCount);
+        editSearch = view.findViewById(R.id.editSearch);
+        spinnerGouvernorat = view.findViewById(R.id.spinnerGouvernorat);
+        layoutChips = view.findViewById(R.id.layoutChips);
+        RecyclerView recycler = view.findViewById(R.id.recyclerSites);
 
         adapter = new SiteAdapter(site -> {
-            Intent intent = new Intent(this, SiteDetailActivity.class);
+            Intent intent = new Intent(requireContext(), SiteDetailActivity.class);
             intent.putExtra(SiteDetailActivity.EXTRA_SITE, site);
             startActivity(intent);
         });
-        recycler.setLayoutManager(new LinearLayoutManager(this));
+        recycler.setLayoutManager(new LinearLayoutManager(requireContext()));
         recycler.setAdapter(adapter);
 
         setupChips();
@@ -80,7 +91,7 @@ public class SiteListActivity extends AppCompatActivity {
 
         float d = getResources().getDisplayMetrics().density;
         for (String value : values) {
-            TextView chip = new TextView(this);
+            TextView chip = new TextView(requireContext());
             if (value.equals(SiteFilter.TOUS)) {
                 chip.setText(value);
             } else {
@@ -109,7 +120,6 @@ public class SiteListActivity extends AppCompatActivity {
         updateChipStyles();
     }
 
-
     private void updateChipStyles() {
         for (TextView chip : chips) {
             if (chip.getTag().equals(selectedCategorie)) {
@@ -132,7 +142,7 @@ public class SiteListActivity extends AppCompatActivity {
         options.addAll(values);
 
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_item, options);
+                requireContext(), android.R.layout.simple_spinner_item, options);
         spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerGouvernorat.setAdapter(spinnerAdapter);
         spinnerGouvernorat.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -144,7 +154,6 @@ public class SiteListActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) { }
         });
     }
-
     private void applyFilters() {
         String gouv = (String) spinnerGouvernorat.getSelectedItem();
         List<Site> result = SiteFilter.filter(
@@ -153,8 +162,6 @@ public class SiteListActivity extends AppCompatActivity {
         textCount.setText(result.size() + " sites");
         textEmpty.setVisibility(result.isEmpty() ? View.VISIBLE : View.GONE);
     }
-
-
     private void loadDemoSites() {
         allSites.add(new Site("Amphitheatre d'El Jem",
                 "Un des plus grands amphitheatres romains conserves.",

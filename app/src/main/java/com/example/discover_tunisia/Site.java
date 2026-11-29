@@ -1,6 +1,7 @@
 package com.example.discover_tunisia;
 
 import java.io.Serializable;
+
 public class Site implements Serializable {
     private final String nom;
     private final String description;

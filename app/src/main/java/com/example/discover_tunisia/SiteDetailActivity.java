@@ -1,7 +1,7 @@
 package com.example.discover_tunisia;
 
 import android.content.Intent;
-import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -11,25 +11,15 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.Locale;
-
 public class SiteDetailActivity extends AppCompatActivity {
 
     public static final String EXTRA_SITE = "extra_site";
-
     private boolean isFavorite = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_site_detail);
-
-        Site site = (Site) getIntent().getSerializableExtra(EXTRA_SITE);
-        if (site == null) {
-            Toast.makeText(this, "Site introuvable", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
 
         ImageView ivDetailImage = findViewById(R.id.ivDetailImage);
         ImageView ivFavoriteIcon = findViewById(R.id.ivFavoriteIcon);
@@ -43,14 +33,21 @@ public class SiteDetailActivity extends AppCompatActivity {
         Button btnAddItinerary = findViewById(R.id.btnAddItinerary);
         Button btnShowMap = findViewById(R.id.btnShowMap);
 
-        tvDetailName.setText(site.getNom());
-        tvDetailGovernorate.setText(site.getGouvernorat());
-        tvDetailCategory.setText(site.getCategorie());
-        tvDetailDescription.setText(site.getDescription());
-        tvDetailCoords.setText(String.format(Locale.US,
-                "Localisation : %.4f, %.4f", site.getLatitude(), site.getLongitude()));
+        Site site = (Site) getIntent().getSerializableExtra(EXTRA_SITE);
+        if (site == null) {
+            site = new Site("Amphitheatre d'El Jem",
+                    "Un des plus grands amphitheatres romains conserves.",
+                    "Mahdia", "patrimoine", 35.2964, 10.7068);
+        }
 
-        applyCategoryBadgeStyle(tvDetailCategory, site.getCategorie());
+        final Site currentSite = site;
+
+        ivDetailImage.setImageResource(android.R.drawable.ic_menu_gallery);
+        tvDetailCategory.setText(currentSite.getCategorie());
+        tvDetailName.setText(currentSite.getNom());
+        tvDetailGovernorate.setText(currentSite.getGouvernorat());
+        tvDetailCoords.setText(currentSite.getLatitude() + ", " + currentSite.getLongitude());
+        tvDetailDescription.setText(currentSite.getDescription());
 
         btnBack.setOnClickListener(v -> finish());
 
@@ -64,38 +61,16 @@ public class SiteDetailActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT).show();
         });
 
-        btnAddItinerary.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Ajouté à l'itinéraire : " + site.getNom(),
-                    Toast.LENGTH_SHORT).show();
-        });
+        btnAddItinerary.setOnClickListener(v ->
+                Toast.makeText(this,
+                        "Ajouté à l'itinéraire : " + currentSite.getNom(),
+                        Toast.LENGTH_SHORT).show());
 
         btnShowMap.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Carte : " + site.getLatitude() + ", " + site.getLongitude(),
-                    Toast.LENGTH_SHORT).show();
+            Uri uri = Uri.parse("geo:" + currentSite.getLatitude() + "," + currentSite.getLongitude()
+                    + "?q=" + Uri.encode(currentSite.getNom()));
+            Intent mapIntent = new Intent(Intent.ACTION_VIEW, uri);
+            startActivity(Intent.createChooser(mapIntent, "Ouvrir avec"));
         });
-    }
-
-    private void applyCategoryBadgeStyle(TextView badge, String categorie) {
-        String cat = categorie == null ? "" : categorie.toLowerCase(Locale.ROOT);
-        switch (cat) {
-            case "culture":
-                badge.setBackgroundColor(Color.parseColor("#DBEAFE"));
-                badge.setTextColor(Color.parseColor("#1D4ED8"));
-                break;
-            case "nature":
-                badge.setBackgroundColor(Color.parseColor("#DCFCE7"));
-                badge.setTextColor(Color.parseColor("#15803D"));
-                break;
-            case "plage":
-                badge.setBackgroundColor(Color.parseColor("#CFFAFE"));
-                badge.setTextColor(Color.parseColor("#0E7490"));
-                break;
-            default:
-                badge.setBackgroundColor(Color.parseColor("#FEF3C7"));
-                badge.setTextColor(Color.parseColor("#B45309"));
-                break;
-        }
     }
 }
