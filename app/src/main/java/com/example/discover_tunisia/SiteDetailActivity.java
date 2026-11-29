@@ -72,11 +72,8 @@ public class SiteDetailActivity extends AppCompatActivity {
                     isFavorite ? "Ajouté aux favoris" : "Retiré des favoris",
                     Toast.LENGTH_SHORT).show();
         });
-
         btnAddItinerary.setOnClickListener(v ->
-                Toast.makeText(this,
-                        "Ajouté à l'itinéraire : " + currentSite.getNom(),
-                        Toast.LENGTH_SHORT).show());
+                ItineraireFragment.dialogAjouter(this, currentSite));
 
         tvDetailCoords.setOnClickListener(v ->
                 MapHelper.openSiteInMaps(this, currentSite));
