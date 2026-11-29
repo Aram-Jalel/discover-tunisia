@@ -42,5 +42,4 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation("com.airbnb.android:lottie:+")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
-
 }
