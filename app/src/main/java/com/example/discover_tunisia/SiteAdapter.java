@@ -89,6 +89,9 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
             }
         });
 
+        holder.textGouvernorat.setOnClickListener(v ->
+                MapHelper.openSiteInMaps(v.getContext(), site));
+
         holder.textFavori.setOnClickListener(v -> {
             if (favoriteNames.contains(site.getNom())) {
                 favoriteNames.remove(site.getNom());

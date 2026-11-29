@@ -1,9 +1,7 @@
 package com.example.discover_tunisia;
 
-import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -80,11 +78,10 @@ public class SiteDetailActivity extends AppCompatActivity {
                         "Ajouté à l'itinéraire : " + currentSite.getNom(),
                         Toast.LENGTH_SHORT).show());
 
-        btnShowMap.setOnClickListener(v -> {
-            Uri uri = Uri.parse("geo:" + currentSite.getLatitude() + "," + currentSite.getLongitude()
-                    + "?q=" + Uri.encode(currentSite.getNom()));
-            Intent mapIntent = new Intent(Intent.ACTION_VIEW, uri);
-            startActivity(Intent.createChooser(mapIntent, "Ouvrir avec"));
-        });
+        tvDetailCoords.setOnClickListener(v ->
+                MapHelper.openSiteInMaps(this, currentSite));
+
+        btnShowMap.setOnClickListener(v ->
+                MapHelper.openSiteInMaps(this, currentSite));
     }
 }
