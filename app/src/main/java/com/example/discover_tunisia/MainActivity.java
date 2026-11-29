@@ -27,10 +27,14 @@ public class MainActivity extends AppCompatActivity {
         Menu menu = bnv.getMenu();
 
         int searchTabId = menu.getItem(1).getItemId();
+        int itineraryTabId = menu.getItem(3).getItemId();
 
         bnv.setOnItemSelectedListener(item -> {
             if (item.getItemId() == searchTabId) {
-                showFragment(new SiteListFragment()); // Membre 2
+                showFragment(new SiteListFragment());
+                return true;
+            }if (item.getItemId() == itineraryTabId) {
+                showFragment(new ItineraireFragment());
                 return true;
             }
 

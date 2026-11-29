@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/textNumero"
+        android:layout_width="28dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="#1E40AF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/imageEtape"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="6dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textNomEtape"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#1C1917"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textGouvernoratEtape"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#78716C"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textMonter"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="Monter"
+        android:gravity="center"
+        android:text="↑"
+        android:textColor="#78716C"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/textDescendre"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="Descendre"
+        android:gravity="center"
+        android:text="↓"
+        android:textColor="#78716C"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/textRetirer"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="Retirer"
+        android:gravity="center"
+        android:text="✕"
+        android:textColor="#78716C"
+        android:textSize="16sp" />
+</LinearLayout>
