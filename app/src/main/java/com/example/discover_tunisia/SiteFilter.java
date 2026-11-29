@@ -3,25 +3,41 @@ package com.example.discover_tunisia;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+
 public class SiteFilter {
 
     public static final String TOUS = "Tous";
 
-
-    public static List<Site> filter(List<Site> all, String query,
+    public static List<Site> filter(List<Site> sites, String query,
                                     String gouvernorat, String categorie) {
+        List<Site> filtered = new ArrayList<>();
+        if (sites == null) {
+            return filtered;
+        }
+
         String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
-        List<Site> result = new ArrayList<>();
-        for (Site s : all) {
-            boolean okNom = s.getNom().toLowerCase(Locale.ROOT).contains(q);
-            boolean okGouv = gouvernorat == null || TOUS.equals(gouvernorat)
-                    || s.getGouvernorat().equals(gouvernorat);
-            boolean okCat = categorie == null || TOUS.equals(categorie)
-                    || s.getCategorie().equals(categorie);
-            if (okNom && okGouv && okCat) {
-                result.add(s);
+        String gouv = gouvernorat == null ? "" : gouvernorat.trim();
+        String cat = categorie == null ? "" : categorie.trim().toLowerCase(Locale.ROOT);
+
+        for (Site site : sites) {
+            if (site == null) continue;
+
+            boolean matchNom = q.isEmpty()
+                    || (site.getNom() != null && site.getNom().toLowerCase(Locale.ROOT).contains(q));
+
+            boolean matchGouv = gouv.isEmpty()
+                    || gouv.equalsIgnoreCase(TOUS)
+                    || (site.getGouvernorat() != null && site.getGouvernorat().equalsIgnoreCase(gouv));
+
+            boolean matchCat = cat.isEmpty()
+                    || cat.equalsIgnoreCase(TOUS)
+                    || (site.getCategorie() != null && site.getCategorie().toLowerCase(Locale.ROOT).equals(cat));
+
+            if (matchNom && matchGouv && matchCat) {
+                filtered.add(site);
             }
         }
-        return result;
+
+        return filtered;
     }
 }

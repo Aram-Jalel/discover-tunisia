@@ -11,7 +11,6 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Discovertunisia">
-        <activity android:name=".SiteListActivity" android:exported="false" />
         <activity android:name=".SiteDetailActivity" android:exported="false" />
         <activity
             android:name=".SplashActivity"

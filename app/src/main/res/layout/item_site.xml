@@ -2,29 +2,35 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card"
+    android:backgroundTint="#FFFDF9"
+    android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="12dp"
-    android:background="?attr/selectableItemBackground">
+    android:padding="12dp">
 
-    <ImageView
-        android:id="@+id/imageSite"
+    <TextView
+        android:id="@+id/textIcon"
         android:layout_width="72dp"
         android:layout_height="72dp"
-        android:scaleType="centerCrop"
-        android:src="@android:drawable/ic_menu_gallery"
-        android:contentDescription="Image du site" />
+        android:background="@drawable/bg_icon"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:textSize="32sp" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:layout_marginStart="12dp"
+        android:layout_weight="1"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/textNom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#1C1917"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -32,12 +38,32 @@
             android:id="@+id/textGouvernorat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="14sp" />
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#57534E"
+            android:textSize="15sp" />
 
         <TextView
             android:id="@+id/textCategorie"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="12sp" />
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_tag"
+            android:fontFamily="sans-serif-light"
+            android:paddingStart="10dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="3dp"
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/textFavori"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:padding="8dp"
+        android:text="&#x2661;"
+        android:textColor="#78716C"
+        android:textSize="24sp" />
 </LinearLayout>
