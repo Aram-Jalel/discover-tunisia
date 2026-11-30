@@ -83,15 +83,14 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
         holder.textFavori.setText(isFav ? "\u2665" : "\u2661");
         holder.textFavori.setTextColor(Color.parseColor(isFav ? "#DC2626" : "#78716C"));
 
+        // Click sur la carte => ouvre la fiche detaillee
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onSiteClick(site);
             }
         });
 
-        holder.textGouvernorat.setOnClickListener(v ->
-                MapHelper.openSiteInMaps(v.getContext(), site));
-
+        // Click sur le coeur => favori
         holder.textFavori.setOnClickListener(v -> {
             if (favoriteNames.contains(site.getNom())) {
                 favoriteNames.remove(site.getNom());

@@ -75,9 +75,6 @@ public class SiteDetailActivity extends AppCompatActivity {
         btnAddItinerary.setOnClickListener(v ->
                 ItineraireFragment.dialogAjouter(this, currentSite));
 
-        tvDetailCoords.setOnClickListener(v ->
-                MapHelper.openSiteInMaps(this, currentSite));
-
         btnShowMap.setOnClickListener(v ->
                 MapHelper.openSiteInMaps(this, currentSite));
     }
