@@ -4,37 +4,50 @@
     android:layout_height="match_parent"
     android:background="#FBF6EE"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="18dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="18dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="serif"
         android:text="Explore Tunisia"
         android:textAlignment="center"
         android:textColor="#1C1917"
-        android:textSize="30sp"
+        android:textSize="32sp"
         android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="sans-serif"
+        android:text="Découvrez les trésors de la Tunisie"
+        android:textColor="#78716C"
+        android:textSize="14sp" />
 
     <EditText
         android:id="@+id/editSearch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="16dp"
         android:background="@drawable/bg_search"
-        android:backgroundTint="#FFFDF9"
         android:fontFamily="sans-serif-medium"
-        android:hint="Rechercher un lieu"
+        android:hint="&#x1F50D;  Rechercher un lieu"
         android:inputType="text"
         android:maxLines="1"
-        android:padding="14dp"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="14dp"
         android:textColor="#1C1917"
-        android:textColorHint="#78716C" />
+        android:textColorHint="#A8A29E" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:scrollbars="none">
 
         <LinearLayout
@@ -47,7 +60,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -60,22 +73,33 @@
             android:textColor="#57534E"
             android:textSize="16sp" />
 
-        <Spinner
-            android:id="@+id/spinnerGouvernorat"
+        <!-- Filtre gouvernorat dans une "pilule" -->
+        <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_chip"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp">
+
+            <Spinner
+                android:id="@+id/spinnerGouvernorat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
     </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerSites"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp" />
 
         <TextView
             android:id="@+id/textEmpty"
@@ -83,7 +107,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:fontFamily="sans-serif-medium"
-            android:text="Aucun resultat"
+            android:text="Aucun résultat"
             android:textColor="#78716C"
             android:textSize="16sp"
             android:visibility="gone" />

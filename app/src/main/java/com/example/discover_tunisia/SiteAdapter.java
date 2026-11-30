@@ -6,6 +6,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -50,35 +51,37 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
     @Override
     public void onBindViewHolder(@NonNull SiteViewHolder holder, int position) {
         Site site = sites.get(position);
-        Typeface mediumFont = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+        String cat = site.getCategorie();
 
+        // Textes (titre fil police "serif" = style magazine)
         holder.textNom.setText(site.getNom());
-        holder.textNom.setTypeface(mediumFont, Typeface.BOLD);
+        holder.textNom.setTypeface(Typeface.create("serif", Typeface.BOLD));
+        holder.textGouvernorat.setText("\uD83D\uDCCD " + site.getGouvernorat());
+        holder.textDescription.setText(site.getDescription());
 
-        holder.textGouvernorat.setText(site.getGouvernorat());
-        holder.textGouvernorat.setTypeface(mediumFont);
-
-        holder.textCategorie.setText(CategorieStyle.majuscule(site.getCategorie()));
-        holder.textCategorie.setTypeface(mediumFont, Typeface.BOLD);
-
+        // Tag categorie (emoji + nom) b couleurs mte3 el categorie
+        holder.textCategorie.setText(CategorieStyle.emoji(cat) + " " + CategorieStyle.majuscule(cat));
+        holder.textCategorie.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         GradientDrawable tagBg = new GradientDrawable();
-        tagBg.setCornerRadius(24f);
-        tagBg.setColor(Color.parseColor(CategorieStyle.bgHex(site.getCategorie())));
+        tagBg.setCornerRadius(40f);
+        tagBg.setColor(Color.parseColor(CategorieStyle.bgHex(cat)));
         holder.textCategorie.setBackground(tagBg);
-        holder.textCategorie.setTextColor(Color.parseColor(CategorieStyle.textHex(site.getCategorie())));
+        holder.textCategorie.setTextColor(Color.parseColor(CategorieStyle.textHex(cat)));
 
-        int imgResId = SiteImages.drawableId(holder.textIcon.getContext(), site);
+        // Photo ken mawjouda, sinon fond colore + emoji
+        int imgResId = SiteImages.drawableId(holder.imageSite.getContext(), site);
         if (imgResId != 0) {
-            holder.textIcon.setText("");
-            holder.textIcon.setBackgroundResource(imgResId);
+            holder.imageSite.setImageResource(imgResId);
+            holder.imageSite.setBackground(null);
+            holder.textIcon.setVisibility(View.GONE);
         } else {
-            holder.textIcon.setText(CategorieStyle.emoji(site.getCategorie()));
-            GradientDrawable iconBg = new GradientDrawable();
-            iconBg.setShape(GradientDrawable.OVAL);
-            iconBg.setColor(Color.parseColor(CategorieStyle.bgHex(site.getCategorie())));
-            holder.textIcon.setBackground(iconBg);
+            holder.imageSite.setImageDrawable(null);
+            holder.imageSite.setBackgroundColor(Color.parseColor(CategorieStyle.bgHex(cat)));
+            holder.textIcon.setText(CategorieStyle.emoji(cat));
+            holder.textIcon.setVisibility(View.VISIBLE);
         }
 
+        // Coeur (favori)
         boolean isFav = favoriteNames.contains(site.getNom());
         holder.textFavori.setText(isFav ? "\u2665" : "\u2661");
         holder.textFavori.setTextColor(Color.parseColor(isFav ? "#DC2626" : "#78716C"));
@@ -112,17 +115,21 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
     }
 
     static class SiteViewHolder extends RecyclerView.ViewHolder {
+        ImageView imageSite;
         TextView textIcon;
         TextView textNom;
         TextView textGouvernorat;
+        TextView textDescription;
         TextView textCategorie;
         TextView textFavori;
 
         SiteViewHolder(@NonNull View itemView) {
             super(itemView);
+            imageSite = itemView.findViewById(R.id.imageSite);
             textIcon = itemView.findViewById(R.id.textIcon);
             textNom = itemView.findViewById(R.id.textNom);
             textGouvernorat = itemView.findViewById(R.id.textGouvernorat);
+            textDescription = itemView.findViewById(R.id.textDescription);
             textCategorie = itemView.findViewById(R.id.textCategorie);
             textFavori = itemView.findViewById(R.id.textFavori);
         }
