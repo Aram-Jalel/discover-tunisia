@@ -29,6 +29,8 @@ public class MainActivity extends AppCompatActivity {
         int searchTabId = menu.getItem(1).getItemId();
         int favoriteTabId = menu.getItem(2).getItemId();
         int itineraryTabId = menu.getItem(3).getItemId();
+        int mapTabId = menu.getItem(4).getItemId();
+
 
         bnv.setOnItemSelectedListener(item -> {
             if (item.getItemId() == homePageId) {
@@ -46,6 +48,10 @@ public class MainActivity extends AppCompatActivity {
             }
             if (item.getItemId() == itineraryTabId) {
                 showFragment(new ItineraireFragment());
+                return true;
+            }
+            if (item.getItemId() == mapTabId) {
+                showFragment(new MapFragment());
                 return true;
             }
             return false;
