@@ -23,7 +23,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="46dp"
             android:layout_height="46dp"
-            app:cardBackgroundColor="#1E40AF"
+            app:cardBackgroundColor="@color/primary"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
             app:strokeWidth="0dp">
@@ -57,7 +57,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Guide de voyage • Tunisie"
-                android:textColor="#6B7280"
+                android:textColor="@color/text_muted"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -70,7 +70,7 @@
             app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="22dp"
             app:cardElevation="2dp"
-            app:strokeColor="#E9D5FF"
+            app:strokeColor="@color/chip_stroke"
             app:strokeWidth="1dp">
 
             <TextView
@@ -100,10 +100,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="14dp"
-            app:cardBackgroundColor="#F3E8FF"
+            app:cardBackgroundColor="@color/chip_bg"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="#1E40AF"
+            app:strokeColor="@color/primary"
             app:strokeWidth="1dp">
 
             <TextView
@@ -112,7 +112,7 @@
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="6dp"
                 android:text="✦ Patrimoine, côtes &amp; désert"
-                android:textColor="#1E40AF"
+                android:textColor="@color/primary_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </com.google.android.material.card.MaterialCardView>
@@ -134,7 +134,7 @@
             android:layout_marginTop="10dp"
             android:lineSpacingExtra="2dp"
             android:text="Découvrez les sites emblématiques, les plages et les circuits incontournables à travers tout le pays."
-            android:textColor="#6B7280"
+            android:textColor="@color/text_muted"
             android:textSize="14sp" />
 
         <!-- Bouton d'action Purple -->
@@ -149,7 +149,7 @@
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:backgroundTint="#1E40AF"
+            app:backgroundTint="@color/primary"
             app:cornerRadius="18dp"
             app:elevation="4dp"
             app:rippleColor="#6D28D9" />

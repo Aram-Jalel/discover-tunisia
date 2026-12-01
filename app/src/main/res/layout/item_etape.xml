@@ -13,7 +13,7 @@
         android:layout_width="28dp"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:textColor="#1E40AF"
+        android:textColor="@color/primary_text"
         android:textSize="15sp"
         android:textStyle="bold" />
 
@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="#1C1917"
+            android:textColor="@color/text_primary"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -46,7 +46,7 @@
             android:id="@+id/textGouvernoratEtape"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#78716C"
+            android:textColor="@color/text_muted"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -57,7 +57,7 @@
         android:contentDescription="Monter"
         android:gravity="center"
         android:text="↑"
-        android:textColor="#78716C"
+        android:textColor="@color/text_muted"
         android:textSize="18sp" />
 
     <TextView
@@ -67,7 +67,7 @@
         android:contentDescription="Descendre"
         android:gravity="center"
         android:text="↓"
-        android:textColor="#78716C"
+        android:textColor="@color/text_muted"
         android:textSize="18sp" />
 
     <TextView
@@ -77,6 +77,6 @@
         android:contentDescription="Retirer"
         android:gravity="center"
         android:text="✕"
-        android:textColor="#78716C"
+        android:textColor="@color/text_muted"
         android:textSize="16sp" />
 </LinearLayout>

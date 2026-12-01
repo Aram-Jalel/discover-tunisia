@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FBF6EE"
+    android:background="@color/bg"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -12,7 +12,7 @@
         android:fontFamily="sans-serif-medium"
         android:text="Mes favoris"
         android:textAlignment="center"
-        android:textColor="#1C1917"
+        android:textColor="@color/text_primary"
         android:textSize="30sp"
         android:textStyle="bold" />
 
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="sans-serif-medium"
-        android:textColor="#57534E"
+        android:textColor="@color/text_secondary"
         android:textSize="16sp" />
 
     <FrameLayout
@@ -46,7 +46,7 @@
             android:lineSpacingExtra="4dp"
             android:padding="24dp"
             android:text="Aucun site favori pour le moment.\nAppuyez sur ♡ sur un site pour l'enregistrer."
-            android:textColor="#78716C"
+            android:textColor="@color/text_muted"
             android:textSize="16sp"
             android:visibility="gone" />
     </FrameLayout>

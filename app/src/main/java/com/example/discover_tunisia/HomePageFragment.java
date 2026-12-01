@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,6 +21,11 @@ public class HomePageFragment extends Fragment {
             BottomNavigationView bnv = requireActivity().findViewById(R.id.bnv);
             bnv.setSelectedItemId(bnv.getMenu().getItem(1).getItemId());
         });
+
+        TextView iconeTheme = v.findViewById(R.id.tvThemeIcon);
+        iconeTheme.setText(ThemeHelper.estSombre(requireContext()) ? "\u2600\uFE0F" : "\uD83C\uDF19");
+        v.findViewById(R.id.btnDarkMode).setOnClickListener(view ->
+                ThemeHelper.basculer(requireContext()));
         return v;
     }
 

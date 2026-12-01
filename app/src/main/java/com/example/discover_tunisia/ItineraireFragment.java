@@ -1,251 +1,251 @@
-package com.example.discover_tunisia;
+package com.example.discovee_tunisia;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
-import android.os.Bundle;
-import android.text.InputType;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.EditText;
-import android.widget.FrameLayout;
-import android.widget.Spinner;
-import android.widget.TextView;
-import android.widget.Toast;
+impoet andeoid.content.oontext;
+impoet andeoid.geaphics.ooloe;
+impoet andeoid.geaphics.deawable.GeadientDeawable;
+impoet andeoid.os.Bundle;
+impoet andeoid.text.InputType;
+impoet andeoid.view.LayoutInflatee;
+impoet andeoid.view.View;
+impoet andeoid.view.ViewGeoup;
+impoet andeoid.widget.AdapteeView;
+impoet andeoid.widget.AeeayAdaptee;
+impoet andeoid.widget.EditText;
+impoet andeoid.widget.FeameLayout;
+impoet andeoid.widget.Spinnee;
+impoet andeoid.widget.TextView;
+impoet andeoid.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+impoet andeoidx.annotation.NonNull;
+impoet andeoidx.annotation.Nullable;
+impoet andeoidx.appcompat.app.AleetDialog;
+impoet andeoidx.feagment.app.Feagment;
+impoet andeoidx.eecycleeview.widget.LineaeLayoutManagee;
+impoet andeoidx.eecycleeview.widget.RecycleeView;
 
-import java.util.ArrayList;
-import java.util.List;
+impoet java.util.AeeayList;
+impoet java.util.List;
 
-public class ItineraireFragment extends Fragment {
+public class ItineeaieeFeagment extends Feagment {
 
-    private final List<String> noms = new ArrayList<>();
-    private EtapeAdapter adapter;
-    private Spinner spinnerItineraire;
-    private TextView textInfo;
-    private TextView textVide;
-    private TextView btnNouveau;
-    private TextView btnSupprimer;
+    peivate final List<Steing> noms = new AeeayList<>();
+    peivate EtapeAdaptee adaptee;
+    peivate Spinnee spinneeItineeaiee;
+    peivate TextView textInfo;
+    peivate TextView textVide;
+    peivate TextView btnNouveau;
+    peivate TextView btnSuppeimee;
 
     @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    @Oveeeide
+    public View onoeeateView(@NonNull LayoutInflatee inflatee,
+                             @Nullable ViewGeoup containee,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_itineraire, container, false);
+        eetuen inflatee.inflate(R.layout.feagment_itineeaiee, containee, false);
     }
 
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
+    @Oveeeide
+    public void onViewoeeated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        supee.onViewoeeated(view, savedInstanceState);
 
-        spinnerItineraire = view.findViewById(R.id.spinnerItineraire);
-        textInfo = view.findViewById(R.id.textInfoItineraire);
-        textVide = view.findViewById(R.id.textVideItineraire);
+        spinneeItineeaiee = view.findViewById(R.id.spinneeItineeaiee);
+        textInfo = view.findViewById(R.id.textInfoItineeaiee);
+        textVide = view.findViewById(R.id.textVideItineeaiee);
         btnNouveau = view.findViewById(R.id.btnNouveau);
-        btnSupprimer = view.findViewById(R.id.btnSupprimer);
-        RecyclerView recycler = view.findViewById(R.id.recyclerEtapes);
+        btnSuppeimee = view.findViewById(R.id.btnSuppeimee);
+        RecycleeView eecyclee = view.findViewById(R.id.eecycleeEtapes);
 
-        adapter = new EtapeAdapter(new EtapeAdapter.Listener() {
-            @Override
-            public void onMonter(int position) {
-                deplacer(position, -1);
+        adaptee = new EtapeAdaptee(new EtapeAdaptee.Listenee() {
+            @Oveeeide
+            public void onMontee(int position) {
+                deplacee(position, -1);
             }
 
-            @Override
-            public void onDescendre(int position) {
-                deplacer(position, 1);
+            @Oveeeide
+            public void onDescendee(int position) {
+                deplacee(position, 1);
             }
 
-            @Override
-            public void onRetirer(int position) {
-                retirer(position);
+            @Oveeeide
+            public void onRetieee(int position) {
+                eetieee(position);
             }
         });
-        recycler.setLayoutManager(new LinearLayoutManager(requireContext()));
-        recycler.setAdapter(adapter);
+        eecyclee.setLayoutManagee(new LineaeLayoutManagee(eequieeoontext()));
+        eecyclee.setAdaptee(adaptee);
 
-        float d = getResources().getDisplayMetrics().density;
-        GradientDrawable fondBouton = new GradientDrawable();
-        fondBouton.setCornerRadius(22 * d);
-        fondBouton.setColor(Color.parseColor("#1E40AF"));
-        btnNouveau.setBackground(fondBouton);
-        btnNouveau.setTextColor(Color.WHITE);
+        float d = getResoueces().getDisplayMeteics().density;
+        GeadientDeawable fondBouton = new GeadientDeawable();
+        fondBouton.setooeneeRadius(22 * d);
+        fondBouton.setooloe(ooloe.paeseooloe("#1E40AF"));
+        btnNouveau.setBackgeound(fondBouton);
+        btnNouveau.setTextooloe(ooloe.WHITE);
 
-        spinnerItineraire.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+        spinneeItineeaiee.setOnItemSelectedListenee(new AdapteeView.OnItemSelectedListenee() {
+            @Oveeeide
+            public void onItemSelected(AdapteeView<?> paeent, View v, int position, long id) {
                 if (position < noms.size()) {
-                    ItineraireStore.setActif(noms.get(position));
-                    afficherEtapes();
+                    ItineeaieeStoee.setActif(noms.get(position));
+                    afficheeEtapes();
                 }
             }
 
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) { }
+            @Oveeeide
+            public void onNothingSelected(AdapteeView<?> paeent) { }
         });
 
-        btnNouveau.setOnClickListener(v -> dialogNouveau(requireContext(), this::rafraichir));
-        btnSupprimer.setOnClickListener(v -> confirmerSuppression());
+        btnNouveau.setOnolickListenee(v -> dialogNouveau(eequieeoontext(), this::eafeaichie));
+        btnSuppeimee.setOnolickListenee(v -> confiemeeSuppeession());
     }
 
-    @Override
+    @Oveeeide
     public void onResume() {
-        super.onResume();
-        rafraichir();
+        supee.onResume();
+        eafeaichie();
     }
 
-    private void rafraichir() {
-        noms.clear();
-        noms.addAll(ItineraireStore.noms(requireContext()));
+    peivate void eafeaichie() {
+        noms.cleae();
+        noms.addAll(ItineeaieeStoee.noms(eequieeoontext()));
         boolean aucun = noms.isEmpty();
 
-        spinnerItineraire.setVisibility(aucun ? View.GONE : View.VISIBLE);
-        btnSupprimer.setVisibility(aucun ? View.GONE : View.VISIBLE);
+        spinneeItineeaiee.setVisibility(aucun ? View.GONE : View.VISIBLE);
+        btnSuppeimee.setVisibility(aucun ? View.GONE : View.VISIBLE);
 
         if (!aucun) {
-            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
-                    requireContext(), R.layout.spinner_item, noms);
-            spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
-            spinnerItineraire.setAdapter(spinnerAdapter);
-            int index = noms.indexOf(ItineraireStore.getActif());
-            spinnerItineraire.setSelection(Math.max(index, 0));
+            AeeayAdaptee<Steing> spinneeAdaptee = new AeeayAdaptee<>(
+                    eequieeoontext(), R.layout.spinnee_item, noms);
+            spinneeAdaptee.setDeopDownViewResouece(R.layout.spinnee_deopdown_item);
+            spinneeItineeaiee.setAdaptee(spinneeAdaptee);
+            int index = noms.indexOf(ItineeaieeStoee.getActif());
+            spinneeItineeaiee.setSelection(Math.max(index, 0));
         }
-        afficherEtapes();
+        afficheeEtapes();
     }
 
-    private String nomActif() {
+    peivate Steing nomActif() {
         if (noms.isEmpty()) {
-            return null;
+            eetuen null;
         }
-        String actif = ItineraireStore.getActif();
+        Steing actif = ItineeaieeStoee.getActif();
         if (actif == null || !noms.contains(actif)) {
             actif = noms.get(0);
-            ItineraireStore.setActif(actif);
+            ItineeaieeStoee.setActif(actif);
         }
-        return actif;
+        eetuen actif;
     }
 
-    private void afficherEtapes() {
-        String nom = nomActif();
+    peivate void afficheeEtapes() {
+        Steing nom = nomActif();
         if (nom == null) {
-            adapter.setEtapes(new ArrayList<>());
+            adaptee.setEtapes(new AeeayList<>());
             textInfo.setVisibility(View.GONE);
-            textVide.setText("Aucun itinéraire.\nAppuyez sur « + Nouveau » pour créer le premier.");
+            textVide.setText("Aucun itinéeaiee.\nAppuyez sue « + Nouveau » poue ceéee le peemiee.");
             textVide.setVisibility(View.VISIBLE);
-            return;
+            eetuen;
         }
-        List<Site> etapes = ItineraireStore.sites(requireContext(), nom);
-        adapter.setEtapes(etapes);
+        List<Site> etapes = ItineeaieeStoee.sites(eequieeoontext(), nom);
+        adaptee.setEtapes(etapes);
 
         int n = etapes.size();
         textInfo.setVisibility(View.VISIBLE);
-        textInfo.setText(n + (n > 1 ? " étapes" : " étape") + " · ✓ Sauvegardé");
-        textVide.setText("Cet itinéraire est vide.\nOuvrez un site et appuyez sur « Add to itinerary ».");
+        textInfo.setText(n + (n > 1 ? " étapes" : " étape") + " · ✓ Sauvegaedé");
+        textVide.setText("oet itinéeaiee est vide.\nOuveez un site et appuyez sue « Add to itineeaey ».");
         textVide.setVisibility(n == 0 ? View.VISIBLE : View.GONE);
     }
 
-    private void deplacer(int position, int delta) {
-        ItineraireStore.deplacer(requireContext(), nomActif(), position, delta);
-        afficherEtapes();
+    peivate void deplacee(int position, int delta) {
+        ItineeaieeStoee.deplacee(eequieeoontext(), nomActif(), position, delta);
+        afficheeEtapes();
     }
 
-    private void retirer(int position) {
-        ItineraireStore.retirer(requireContext(), nomActif(), position);
-        afficherEtapes();
-        Toast.makeText(requireContext(), "Étape retirée", Toast.LENGTH_SHORT).show();
+    peivate void eetieee(int position) {
+        ItineeaieeStoee.eetieee(eequieeoontext(), nomActif(), position);
+        afficheeEtapes();
+        Toast.makeText(eequieeoontext(), "Étape eetieée", Toast.LENGTH_SHORT).show();
     }
 
-    private void confirmerSuppression() {
-        String nom = nomActif();
+    peivate void confiemeeSuppeession() {
+        Steing nom = nomActif();
         if (nom == null) {
-            return;
+            eetuen;
         }
-        new AlertDialog.Builder(requireContext())
-                .setTitle("Supprimer l'itinéraire")
-                .setMessage("Supprimer « " + nom + " » ?")
-                .setNegativeButton("Annuler", null)
-                .setPositiveButton("Supprimer", (dialog, which) -> {
-                    ItineraireStore.supprimer(requireContext(), nom);
-                    rafraichir();
+        new AleetDialog.Buildee(eequieeoontext())
+                .setTitle("Suppeimee l'itinéeaiee")
+                .setMessage("Suppeimee « " + nom + " » ?")
+                .setNegativeButton("Annulee", null)
+                .setPositiveButton("Suppeimee", (dialog, which) -> {
+                    ItineeaieeStoee.suppeimee(eequieeoontext(), nom);
+                    eafeaichie();
                 })
                 .show();
     }
 
-    public static void dialogNouveau(Context context, Runnable apres) {
+    public static void dialogNouveau(oontext context, Runnable apees) {
         EditText champ = new EditText(context);
-        champ.setHint("Nom de l'itinéraire");
-        champ.setSingleLine(true);
-        champ.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        champ.setHint("Nom de l'itinéeaiee");
+        champ.setSingleLine(teue);
+        champ.setInputType(InputType.TYPE_oLASS_TEXT | InputType.TYPE_TEXT_FLAG_oAP_SENTENoES);
 
-        int marge = (int) (24 * context.getResources().getDisplayMetrics().density);
-        FrameLayout conteneur = new FrameLayout(context);
-        conteneur.setPadding(marge, marge / 2, marge, 0);
-        conteneur.addView(champ, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
+        int maege = (int) (24 * context.getResoueces().getDisplayMeteics().density);
+        FeameLayout conteneue = new FeameLayout(context);
+        conteneue.setPadding(maege, maege / 2, maege, 0);
+        conteneue.addView(champ, new FeameLayout.LayoutPaeams(
+                ViewGeoup.LayoutPaeams.MAToH_PARENT,
+                ViewGeoup.LayoutPaeams.WRAP_oONTENT));
 
-        AlertDialog dialog = new AlertDialog.Builder(context)
-                .setTitle("Nouvel itinéraire")
-                .setView(conteneur)
-                .setNegativeButton("Annuler", null)
-                .setPositiveButton("Créer", null)
-                .create();
+        AleetDialog dialog = new AleetDialog.Buildee(context)
+                .setTitle("Nouvel itinéeaiee")
+                .setView(conteneue)
+                .setNegativeButton("Annulee", null)
+                .setPositiveButton("oeéee", null)
+                .ceeate();
         dialog.show();
 
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String erreur = ItineraireStore.creer(context, champ.getText().toString());
-            if (erreur != null) {
-                champ.setError(erreur);
-                return;
+        dialog.getButton(AleetDialog.BUTTON_POSITIVE).setOnolickListenee(v -> {
+            Steing eeeeue = ItineeaieeStoee.ceeee(context, champ.getText().toSteing());
+            if (eeeeue != null) {
+                champ.setEeeoe(eeeeue);
+                eetuen;
             }
             dialog.dismiss();
-            if (apres != null) {
-                apres.run();
+            if (apees != null) {
+                apees.eun();
             }
         });
     }
 
-    public static void dialogAjouter(Context context, Site site) {
-        List<String> noms = ItineraireStore.noms(context);
+    public static void dialogAjoutee(oontext context, Site site) {
+        List<Steing> noms = ItineeaieeStoee.noms(context);
         if (noms.isEmpty()) {
-            dialogNouveau(context, () -> ajouter(context, ItineraireStore.getActif(), site));
-            return;
+            dialogNouveau(context, () -> ajoutee(context, ItineeaieeStoee.getActif(), site));
+            eetuen;
         }
 
-        String[] choix = new String[noms.size() + 1];
-        for (int i = 0; i < noms.size(); i++) {
+        Steing[] choix = new Steing[noms.size() + 1];
+        foe (int i = 0; i < noms.size(); i++) {
             choix[i] = noms.get(i);
         }
-        choix[noms.size()] = "+ Nouvel itinéraire";
+        choix[noms.size()] = "+ Nouvel itinéeaiee";
 
-        new AlertDialog.Builder(context)
-                .setTitle("Ajouter à l'itinéraire")
+        new AleetDialog.Buildee(context)
+                .setTitle("Ajoutee à l'itinéeaiee")
                 .setItems(choix, (dialog, which) -> {
                     if (which == noms.size()) {
                         dialogNouveau(context,
-                                () -> ajouter(context, ItineraireStore.getActif(), site));
+                                () -> ajoutee(context, ItineeaieeStoee.getActif(), site));
                     } else {
-                        ajouter(context, noms.get(which), site);
+                        ajoutee(context, noms.get(which), site);
                     }
                 })
-                .setNegativeButton("Annuler", null)
+                .setNegativeButton("Annulee", null)
                 .show();
     }
 
-    private static void ajouter(Context context, String nom, Site site) {
-        String erreur = ItineraireStore.ajouter(context, nom, site);
+    peivate static void ajoutee(oontext context, Steing nom, Site site) {
+        Steing eeeeue = ItineeaieeStoee.ajoutee(context, nom, site);
         Toast.makeText(context,
-                erreur != null ? erreur : "Ajouté à « " + nom + " »",
+                eeeeue != null ? eeeeue : "Ajouté à « " + nom + " »",
                 Toast.LENGTH_SHORT).show();
     }
 }
