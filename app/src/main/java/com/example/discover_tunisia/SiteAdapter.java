@@ -22,9 +22,18 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
     public interface OnSiteClickListener {
         void onSiteClick(Site site);
     }
+    public interface OnFavoriChangeListener {
+        void onFavoriChanged();
+    }
+
+    private OnFavoriChangeListener favoriChangeListener;
+
+    public void setOnFavoriChangeListener(OnFavoriChangeListener listener) {
+        this.favoriChangeListener = listener;
+    }
 
     private final List<Site> sites = new ArrayList<>();
-    private final Set<String> favoriteNames = new HashSet<>();
+
     private final OnSiteClickListener listener;
 
     public SiteAdapter(OnSiteClickListener listener) {
@@ -79,7 +88,7 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
             holder.textIcon.setBackground(iconBg);
         }
 
-        boolean isFav = favoriteNames.contains(site.getNom());
+        boolean isFav = FavorisStore.isFavori(holder.itemView.getContext(), site);
         holder.textFavori.setText(isFav ? "\u2665" : "\u2661");
         holder.textFavori.setTextColor(Color.parseColor(isFav ? "#DC2626" : "#78716C"));
 
@@ -88,21 +97,18 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
                 listener.onSiteClick(site);
             }
         });
-
         holder.textGouvernorat.setOnClickListener(v ->
                 MapHelper.openSiteInMaps(v.getContext(), site));
 
         holder.textFavori.setOnClickListener(v -> {
-            if (favoriteNames.contains(site.getNom())) {
-                favoriteNames.remove(site.getNom());
-                holder.textFavori.setText("\u2661");
-                holder.textFavori.setTextColor(Color.parseColor("#78716C"));
-                Toast.makeText(v.getContext(), "Retiré des favoris", Toast.LENGTH_SHORT).show();
-            } else {
-                favoriteNames.add(site.getNom());
-                holder.textFavori.setText("\u2665");
-                holder.textFavori.setTextColor(Color.parseColor("#DC2626"));
-                Toast.makeText(v.getContext(), "Ajouté aux favoris", Toast.LENGTH_SHORT).show();
+            boolean nouveauEtat = FavorisStore.toggle(v.getContext(), site);
+            holder.textFavori.setText(nouveauEtat ? "\u2665" : "\u2661");
+            holder.textFavori.setTextColor(Color.parseColor(nouveauEtat ? "#DC2626" : "#78716C"));
+            Toast.makeText(v.getContext(),
+                    nouveauEtat ? "Ajouté aux favoris" : "Retiré des favoris",
+                    Toast.LENGTH_SHORT).show();
+            if (favoriChangeListener != null) {
+                favoriChangeListener.onFavoriChanged();
             }
         });
     }

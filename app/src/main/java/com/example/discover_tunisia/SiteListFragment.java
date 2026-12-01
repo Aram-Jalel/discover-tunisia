@@ -219,5 +219,13 @@ public class SiteListFragment extends Fragment {
         allSites.add(new Site("Bulla Regia",
                 "Site romain connu pour ses maisons souterraines.",
                 "Jendouba", "patrimoine", 36.5578, 8.7550, "bulla_regia"));
+
+    }
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
     }
 }
