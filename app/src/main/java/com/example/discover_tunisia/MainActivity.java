@@ -25,19 +25,23 @@ public class MainActivity extends AppCompatActivity {
 
         BottomNavigationView bnv = findViewById(R.id.bnv);
         Menu menu = bnv.getMenu();
-
         int searchTabId = menu.getItem(1).getItemId();
+        int favoriteTabId = menu.getItem(2).getItemId();
         int itineraryTabId = menu.getItem(3).getItemId();
 
         bnv.setOnItemSelectedListener(item -> {
             if (item.getItemId() == searchTabId) {
                 showFragment(new SiteListFragment());
                 return true;
-            }if (item.getItemId() == itineraryTabId) {
+            }
+            if (item.getItemId() == favoriteTabId) {
+                showFragment(new FavorisFragment());
+                return true;
+            }
+            if (item.getItemId() == itineraryTabId) {
                 showFragment(new ItineraireFragment());
                 return true;
             }
-
             return false;
         });
         bnv.setSelectedItemId(searchTabId);

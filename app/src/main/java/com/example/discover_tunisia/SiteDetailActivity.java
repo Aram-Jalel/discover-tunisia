@@ -14,7 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class SiteDetailActivity extends AppCompatActivity {
 
     public static final String EXTRA_SITE = "extra_site";
-    private boolean isFavorite = false;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +41,10 @@ public class SiteDetailActivity extends AppCompatActivity {
         }
 
         final Site currentSite = site;
+        boolean initialFav = FavorisStore.isFavori(this, currentSite);
+        ivFavoriteIcon.setImageResource(initialFav
+                ? android.R.drawable.btn_star_big_on
+                : android.R.drawable.btn_star_big_off);
 
         int imgResId = SiteImages.drawableId(this, currentSite);
         if (imgResId != 0) {
@@ -64,12 +68,12 @@ public class SiteDetailActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
 
         btnFavorite.setOnClickListener(v -> {
-            isFavorite = !isFavorite;
-            ivFavoriteIcon.setImageResource(isFavorite
+            boolean nouveauEtat = FavorisStore.toggle(this, currentSite);
+            ivFavoriteIcon.setImageResource(nouveauEtat
                     ? android.R.drawable.btn_star_big_on
                     : android.R.drawable.btn_star_big_off);
             Toast.makeText(this,
-                    isFavorite ? "Ajouté aux favoris" : "Retiré des favoris",
+                    nouveauEtat ? "Ajouté aux favoris" : "Retiré des favoris",
                     Toast.LENGTH_SHORT).show();
         });
         btnAddItinerary.setOnClickListener(v ->
