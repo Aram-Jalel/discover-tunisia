@@ -7,11 +7,11 @@
     <item
         android:id="@+id/nav_search"
         android:icon="@android:drawable/ic_menu_search"
-        android:title="Search" />
+        android:title="Explore" />
     <item
         android:id="@+id/nav_favorite"
         android:icon="@android:drawable/btn_star_big_off"
-        android:title="Favorite" />
+        android:title="Favorites" />
     <item
         android:id="@+id/nav_itinerary"
         android:icon="@android:drawable/ic_menu_directions"
