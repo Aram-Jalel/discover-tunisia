@@ -24,6 +24,7 @@
         android:layout_marginTop="2dp"
         android:fontFamily="sans-serif"
         android:text="Découvrez les trésors de la Tunisie"
+        android:textAlignment="center"
         android:textColor="#78716C"
         android:textSize="14sp" />
 
@@ -73,7 +74,6 @@
             android:textColor="#57534E"
             android:textSize="16sp" />
 
-        <!-- Filtre gouvernorat dans une "pilule" -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

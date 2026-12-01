@@ -52,14 +52,10 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
     public void onBindViewHolder(@NonNull SiteViewHolder holder, int position) {
         Site site = sites.get(position);
         String cat = site.getCategorie();
-
-        // Textes (titre fil police "serif" = style magazine)
         holder.textNom.setText(site.getNom());
         holder.textNom.setTypeface(Typeface.create("serif", Typeface.BOLD));
         holder.textGouvernorat.setText("\uD83D\uDCCD " + site.getGouvernorat());
         holder.textDescription.setText(site.getDescription());
-
-        // Tag categorie (emoji + nom) b couleurs mte3 el categorie
         holder.textCategorie.setText(CategorieStyle.emoji(cat) + " " + CategorieStyle.majuscule(cat));
         holder.textCategorie.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         GradientDrawable tagBg = new GradientDrawable();
@@ -67,8 +63,6 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
         tagBg.setColor(Color.parseColor(CategorieStyle.bgHex(cat)));
         holder.textCategorie.setBackground(tagBg);
         holder.textCategorie.setTextColor(Color.parseColor(CategorieStyle.textHex(cat)));
-
-        // Photo ken mawjouda, sinon fond colore + emoji
         int imgResId = SiteImages.drawableId(holder.imageSite.getContext(), site);
         if (imgResId != 0) {
             holder.imageSite.setImageResource(imgResId);
@@ -80,20 +74,15 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
             holder.textIcon.setText(CategorieStyle.emoji(cat));
             holder.textIcon.setVisibility(View.VISIBLE);
         }
-
-        // Coeur (favori)
         boolean isFav = favoriteNames.contains(site.getNom());
         holder.textFavori.setText(isFav ? "\u2665" : "\u2661");
         holder.textFavori.setTextColor(Color.parseColor(isFav ? "#DC2626" : "#78716C"));
 
-        // Click sur la carte => ouvre la fiche detaillee
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onSiteClick(site);
             }
         });
-
-        // Click sur le coeur => favori
         holder.textFavori.setOnClickListener(v -> {
             if (favoriteNames.contains(site.getNom())) {
                 favoriteNames.remove(site.getNom());
