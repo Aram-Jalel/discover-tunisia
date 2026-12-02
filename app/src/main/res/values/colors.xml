@@ -2,4 +2,20 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="bg">#FBF6EE</color>
+    <color name="card">#FFFDF9</color>
+    <color name="border">#E8DEC8</color>
+    <color name="text_primary">#1C1917</color>
+    <color name="text_secondary">#57534E</color>
+    <color name="text_muted">#78716C</color>
+    <color name="primary">#1E40AF</color>
+    <color name="primary_text">#1E40AF</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="secondary">#9A3412</color>
+    <color name="surface_alt">#F3E8D8</color>
+    <color name="surface_soft">#F5EFE6</color>
+    <color name="chip_bg">#F3E8FF</color>
+    <color name="chip_stroke">#E9D5FF</color>
+    <color name="fav_red">#DC2626</color>
 </resources>

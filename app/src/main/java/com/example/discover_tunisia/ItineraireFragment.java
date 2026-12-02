@@ -217,8 +217,15 @@ public class ItineraireFragment extends Fragment {
 
     public static void dialogAjouter(Context context, Site site) {
         List<String> noms = ItineraireStore.noms(context);
+
         if (noms.isEmpty()) {
-            dialogNouveau(context, () -> ajouter(context, ItineraireStore.getActif(), site));
+            ItineraireStore.creer(context, "Mon itinéraire");
+            ajouter(context, "Mon itinéraire", site);
+            return;
+        }
+
+        if (noms.size() == 1) {
+            ajouter(context, noms.get(0), site);
             return;
         }
 

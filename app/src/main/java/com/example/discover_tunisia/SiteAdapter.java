@@ -90,7 +90,7 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
 
         boolean isFav = FavorisStore.isFavori(holder.itemView.getContext(), site);
         holder.textFavori.setText(isFav ? "\u2665" : "\u2661");
-        holder.textFavori.setTextColor(Color.parseColor(isFav ? "#DC2626" : "#78716C"));
+        holder.textFavori.setTextColor(holder.itemView.getContext().getColor(isFav ? R.color.fav_red : R.color.text_muted));
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
@@ -103,7 +103,7 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.SiteViewHolder
         holder.textFavori.setOnClickListener(v -> {
             boolean nouveauEtat = FavorisStore.toggle(v.getContext(), site);
             holder.textFavori.setText(nouveauEtat ? "\u2665" : "\u2661");
-            holder.textFavori.setTextColor(Color.parseColor(nouveauEtat ? "#DC2626" : "#78716C"));
+            holder.textFavori.setTextColor(holder.itemView.getContext().getColor(nouveauEtat ? R.color.fav_red : R.color.text_muted));
             Toast.makeText(v.getContext(),
                     nouveauEtat ? "Ajouté aux favoris" : "Retiré des favoris",
                     Toast.LENGTH_SHORT).show();

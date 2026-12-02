@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
     android:background="@drawable/bg_card"
-    android:backgroundTint="#FFFDF9"
+    android:backgroundTint="@color/card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="12dp">
@@ -30,7 +30,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
-            android:textColor="#1C1917"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -39,7 +39,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
-            android:textColor="#57534E"
+            android:textColor="@color/text_secondary"
             android:textSize="15sp" />
 
         <TextView
@@ -64,6 +64,6 @@
         android:fontFamily="sans-serif-medium"
         android:padding="8dp"
         android:text="&#x2661;"
-        android:textColor="#78716C"
+        android:textColor="@color/text_muted"
         android:textSize="24sp" />
 </LinearLayout>

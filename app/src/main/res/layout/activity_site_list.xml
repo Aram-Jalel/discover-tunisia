@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FBF6EE"
+    android:background="@color/bg"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -12,7 +12,7 @@
         android:fontFamily="sans-serif-medium"
         android:text="Explore Tunisia"
         android:textAlignment="center"
-        android:textColor="#1C1917"
+        android:textColor="@color/text_primary"
         android:textSize="30sp"
         android:textStyle="bold" />
 
@@ -22,14 +22,14 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
         android:background="@drawable/bg_search"
-        android:backgroundTint="#FFFDF9"
+        android:backgroundTint="@color/card"
         android:fontFamily="sans-serif-medium"
         android:hint="Rechercher un lieu"
         android:inputType="text"
         android:maxLines="1"
         android:padding="14dp"
-        android:textColor="#1C1917"
-        android:textColorHint="#78716C" />
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_muted" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
-            android:textColor="#57534E"
+            android:textColor="@color/text_secondary"
             android:textSize="16sp" />
 
         <Spinner
@@ -84,7 +84,7 @@
             android:layout_gravity="center"
             android:fontFamily="sans-serif-medium"
             android:text="Aucun resultat"
-            android:textColor="#78716C"
+            android:textColor="@color/text_muted"
             android:textSize="16sp"
             android:visibility="gone" />
     </FrameLayout>

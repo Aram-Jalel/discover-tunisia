@@ -131,14 +131,14 @@ public class SiteListFragment extends Fragment {
             bg.setCornerRadius(22 * d);
 
             if (isSelected) {
-                bg.setColor(Color.parseColor("#1E40AF"));
+                bg.setColor(requireContext().getColor(R.color.primary));
                 chip.setBackground(bg);
                 chip.setTextColor(Color.WHITE);
             } else {
-                bg.setColor(Color.parseColor("#FFFDF9"));
-                bg.setStroke((int) (1.5f * d), Color.parseColor("#E8DEC8"));
+                bg.setColor(requireContext().getColor(R.color.card));
+                bg.setStroke((int) (1.5f * d), requireContext().getColor(R.color.border));
                 chip.setBackground(bg);
-                chip.setTextColor(Color.parseColor("#1C1917"));
+                chip.setTextColor(requireContext().getColor(R.color.text_primary));
             }
         }
     }

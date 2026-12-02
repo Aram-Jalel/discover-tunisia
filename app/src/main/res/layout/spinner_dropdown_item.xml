@@ -2,7 +2,7 @@
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#FFFFFF"
+    android:background="@color/card"
     android:padding="14dp"
-    android:textColor="#1A2238"
+    android:textColor="@color/text_primary"
     android:textSize="16sp" />
